@@ -60,8 +60,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsApplicationsData.cs" />
+    <Compile Include="clsDetainedLicenseData.cs" />
+    <Compile Include="clsDriversData.cs" />
+    <Compile Include="clsDrivingLicensesData.cs" />
+    <Compile Include="clsInternationalLicensesData.cs" />
+    <Compile Include="clsLicenseClassesData.cs" />
     <Compile Include="clsPeopleData.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
+    <Compile Include="clsTestAppointmentsData.cs" />
+    <Compile Include="clsTestsData.cs" />
+    <Compile Include="clsTestTypesData.cs" />
     <Compile Include="clsUsersData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

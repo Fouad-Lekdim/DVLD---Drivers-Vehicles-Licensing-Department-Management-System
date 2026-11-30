@@ -95,5 +95,15 @@ namespace DVLD_Management_System___Drivers_and_Vehicles_License_Department
 
             return plaintext;
         }
+
+        public static string ComputeHash(string input)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] HashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
+                
+                return BitConverter.ToString(HashedBytes).Replace("-", "").ToLower();
+            }
+        }
     }
 }
