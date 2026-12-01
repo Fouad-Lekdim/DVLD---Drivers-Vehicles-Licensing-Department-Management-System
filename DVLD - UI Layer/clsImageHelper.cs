@@ -12,9 +12,10 @@ namespace DVLD_Management_System___Drivers_and_Vehicles_License_Department
 {
     public static class clsImageHelper
     {
-        public const string ManImagePath = "C:\\Users\\foufo\\Downloads\\man.png";
-        public const string WomanImagePath = "C:\\Users\\foufo\\Downloads\\woman.png";
-        public const string NullImagePath = "C:\\Users\\foufo\\Downloads\\null.png";
+        public const string ManImagePath = "Images\\man.png";
+        public const string WomanImagePath = "Images\\woman.png";
+        public const string NullImagePath = "Images\\null.png";
+
         public static Image LoadPersonImage(ref string imagePath)
         {
             switch (imagePath)

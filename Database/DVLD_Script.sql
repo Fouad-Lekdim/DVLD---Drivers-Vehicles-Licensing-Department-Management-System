@@ -490,7 +490,7 @@ GO
 
 SET IDENTITY_INSERT [dbo].[People] ON 
 
-INSERT [dbo].[People] ([personID], [NationalNo], [FirstName], [SecondName], [ThirdName], [LastName], [Gender], [BirthDate], [Phone], [Email], [Address], [CountryID], [Image]) VALUES (20, 30000, N'Daniel', N'', N'', N'Demo', N'Male', CAST(N'2000-07-05T01:55:06.000' AS DateTime), N'+339454641', N'Dan@demo.com', N'11 street Fosh', 2, NULL)
+INSERT [dbo].[People] ([personID], [NationalNo], [FirstName], [SecondName], [ThirdName], [LastName], [Gender], [BirthDate], [Phone], [Email], [Address], [CountryID], [Image]) VALUES (20, 30000, N'Daniel', N'', N'', N'Demo', N'Male', CAST(N'2000-07-05T01:55:06.000' AS DateTime), N'+339454641', N'Dan@demo.com', N'11 street Fosh', 2, N'Images\man.png')
 SET IDENTITY_INSERT [dbo].[People] OFF
 GO
 
