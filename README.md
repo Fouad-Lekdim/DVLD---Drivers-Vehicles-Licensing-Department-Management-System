@@ -115,7 +115,7 @@ The UI never talks to the database directly. It calls the business layer, and th
    ```
    - If your SQL Server is a named instance, use `Server=.\SQLEXPRESS`.
    - If it only accepts SQL Authentication, use:
-     `Server=.;Database=DVLD;User Id=YOUR_USER;Password=YOUR_PASSWORD;`
+     `Server=.;Database=DVLD_Test;User Id=YOUR_USER;Password=YOUR_PASSWORD;`
 4. **Open the solution** `DVLD Management System - Drivers and Vehicles License Department.slnx` in Visual Studio, restore NuGet packages if asked, set the UI project as the startup project, and press `F5`.
 
 ### Demo login
