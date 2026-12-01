@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Configuration;
 
 namespace DVLD___DataAccess_Layer
 {
     internal class clsDataAccessSettings
     {
-        public static string connectionString = "Data Source=.;Database=DVLD_DB;Integrated Security=True";
+        public static string connectionString = ConfigurationManager.ConnectionStrings["MyDbConnection"].ConnectionString;
     }
 }

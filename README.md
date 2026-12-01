@@ -106,11 +106,11 @@ The UI never talks to the database directly. It calls the business layer, and th
    ```bash
    git clone https://github.com/Fouad-Lekdim/DVLD---Drivers-Vehicles-Licensing-Department-Management-System.git
    ```
-2. **Create the database.** In SSMS, create an empty database named `DVLD`, then open `Database/DVLD_Script.sql` and run it. It creates the tables and the sample data.
-3. **Check the connection string** in `<!-- TODO: file, e.g. DVLD/App.config or clsDataAccessSettings.cs -->`. By default it uses Windows Authentication on the local server:
+2. **Create the database.** In SSMS, create an empty database named `DVLD_Test`, then open `Database/DVLD_Script.sql` and run it. It creates the tables and the sample data.
+3. **Check the connection string** in `App.config` file. By default it uses Windows Authentication on the local server:
    ```xml
-   <add name="DVLDConnection"
-        connectionString="Server=.;Database=DVLD;Integrated Security=True;"
+   <add name="MyDbConnection"
+        connectionString="Server=.;Database=DVLD_Test;Integrated Security=True;"
         providerName="System.Data.SqlClient" />
    ```
    - If your SQL Server is a named instance, use `Server=.\SQLEXPRESS`.
