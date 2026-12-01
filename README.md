@@ -4,8 +4,7 @@ A Windows desktop application that manages the full lifecycle of driving license
 
 Built with **C# (.NET Framework 4.7.2)**, **Windows Forms** and **SQL Server**, on a **3-tier architecture**.
 
-<!-- TODO: add a screenshot or GIF of the main screen here -->
-<!-- ![Main screen](docs/screenshots/main.png) -->
+![Main screen](Screenshots/DVLD_MainScreen.png)
 
 ---
 
@@ -14,8 +13,10 @@ Built with **C# (.NET Framework 4.7.2)**, **Windows Forms** and **SQL Server**, 
 - [Features](#features)
 - [Architecture](#architecture)
 - [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
 - [How To Run](#how-to-run)
 - [Database](#database)
+- [Screenshots](#screenshots)
 - [Design Decisions](#design-decisions)
 - [Security](#security)
 - [Future Improvements](#future-improvements)
@@ -86,8 +87,25 @@ The UI never talks to the database directly. It calls the business layer, and th
 | UI | Windows Forms |
 | Database | SQL Server (SSMS) |
 | Data access | ADO.NET (`System.Data.SqlClient`) |
-| Libraries | BCrypt.Net-Next (password hashing), Newtonsoft.Json |
+| Libraries | Newtonsoft.Json, BCrypt.Net-Next (referenced for a planned hashing upgrade) |
 | Tools | Visual Studio, Git |
+
+---
+
+## Project Structure
+
+```
+.
+|-- DVLD - UI Layer/             Windows Forms (forms and user controls grouped by feature), DVLD.slnx
+|-- DVLD - Business Layer/       Entity classes, business rules, enums
+|-- DVLD - DataAccess Layer/     ADO.NET data classes, connection settings
+|-- DVLD - SandBox/              Small console project used to test code in isolation
+|-- Database/                    SQL script and database diagram
+|-- Screenshots/                 Images used in this README
+`-- README.md
+```
+
+Inside the UI layer, the forms are grouped by feature: `People`, `Users`, `Applications` (local, international, renew, release, replacement), `Tests`, `Test Types`, `Application Types`, `License History`, `Local Licenses`, `International Licenses` and `Detained Licenses`. Each feature has its own `Forms` and `User Controls` folders.
 
 ---
 
@@ -106,17 +124,19 @@ The UI never talks to the database directly. It calls the business layer, and th
    ```bash
    git clone https://github.com/Fouad-Lekdim/DVLD---Drivers-Vehicles-Licensing-Department-Management-System.git
    ```
-2. **Create the database.** In SSMS, create an empty database named `DVLD_Test`, then open `Database/DVLD_Script.sql` and run it. It creates the tables and the sample data.
-3. **Check the connection string** in `App.config` file. By default it uses Windows Authentication on the local server:
+2. **Create the database.** In SSMS, open `Database/DVLD_Script.sql` and run it. It creates the `DVLD_Test` database, the tables and the sample data (lookup tables and one demo user).
+3. **Check the connection string** in `DVLD - UI Layer/App.config`. By default it uses Windows Authentication on the local server:
    ```xml
    <add name="MyDbConnection"
-        connectionString="Server=.;Database=DVLD_Test;Integrated Security=True;"
+        connectionString="Data Source=.;Initial Catalog=DVLD_Test;Integrated Security=True"
         providerName="System.Data.SqlClient" />
    ```
    - If your SQL Server is a named instance, use `Server=.\SQLEXPRESS`.
    - If it only accepts SQL Authentication, use:
-     `Server=.;Database=DVLD_Test;User Id=YOUR_USER;Password=YOUR_PASSWORD;`
-4. **Open the solution** `DVLD Management System - Drivers and Vehicles License Department.slnx` in Visual Studio, restore NuGet packages if asked, set the UI project as the startup project, and press `F5`.
+     `Data Source=.;Initial Catalog=DVLD_Test;User Id=YOUR_USER;Password=YOUR_PASSWORD`
+4. **Open the solution** `DVLD - UI Layer/DVLD.slnx` in Visual Studio, restore NuGet packages if asked, set `DVLD - UI Layer` as the startup project, and press `F5`.
+
+> Tip: clone to a short path such as `C:\DVLD`. Windows limits paths to 260 characters, and a long path can break the build.
 
 ### Demo login
 
@@ -132,10 +152,24 @@ All data in the sample database is fictional and is there for testing only.
 
 The database script and the ER diagram are in the `Database` folder.
 
-<!-- TODO: add the screenshot (SSMS database diagram) at Database/ERD.png -->
-![ER diagram](Database/ERD.png)
+![ER diagram](Database/DVLD_DatabaseDiagram_ScreenShot.png)
 
-Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `ApplicationTypes`, `LocalDrivingLicenseApplications`, `LicenseClasses`, `TestTypes`, `TestAppointments`, `Tests`, `Licenses`, `InternationalLicenses`, `DetainedLicenses`.
+Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `ApplicationTypes`, `LocalDrivingLicenseApplications`, `LicenseClasses`, `TestTypes`, `TestAppointments`, `Tests`, `DrivingLicenses`, `InternationalLicenses`, `DetainedLicenses`.
+
+---
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Main screen](Screenshots/DVLD_MainScreen.png) | ![Add new local application](Screenshots/DVLD_AddNewLocalApplicationScreen.png) |
+| Main screen | Add a new local license application |
+| ![Manage local applications](Screenshots/DVLD_ManageLocalApplicationsScreen.png) | ![Driver license info](Screenshots/DVLD_DriverLicenseInfoScreen.png) |
+| Manage local applications | Driver license information |
+| ![License history](Screenshots/DVLD_LicenseHistoryScreen.png) | ![Detain license](Screenshots/DVLD_DetainLicenseScreen.png) |
+| License history | Detain a license |
+| ![Replace lost or damaged license](Screenshots/DVLD_ReplaceForLostScreen.png) | ![Change password](Screenshots/DVLD_ChangePasswordScreen.png) |
+| Replace a lost or damaged license | Change password |
 
 ---
 
@@ -152,7 +186,7 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 
 ## Security
 
-- Passwords are hashed with **BCrypt**; they are never stored or compared in plain text.
+- Passwords are hashed with **SHA-256** and are never stored or compared in plain text. A **BCrypt** version (salted hashing) is already written in the code and is the planned upgrade.
 - "Remember me" stores the login locally with **AES** encryption.
 - All queries are **parameterized** to prevent SQL injection.
 - Input is validated in the UI (regex, numeric checks, age limits) and again in the business layer.
@@ -166,7 +200,8 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 - License expiry reminders and notifications
 - Wrap every multi-table operation in a database transaction
 - Unit and integration tests for the business layer, on a separate test database
-- Move the connection string to `App.config`, and use `using` everywhere for connections
+- Switch password hashing from SHA-256 to salted BCrypt
+- Use `using` for every database connection instead of shared static connections
 - Role-based permissions per user
 - Asynchronous data loading with progress reporting for large lists
 - Printable license and receipt reports
@@ -187,4 +222,4 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 **Fouad LEKDIM** - Software Engineer (C# / .NET)
 
 - GitHub: [@Fouad-Lekdim](https://github.com/Fouad-Lekdim)
-- LinkedIn: <!-- TODO: add your LinkedIn URL -->
+- LinkedIn: [Fouad LEKDIM](https://www.linkedin.com/in/fouad-lekdim-619580297/)
