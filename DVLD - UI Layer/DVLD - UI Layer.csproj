@@ -460,12 +460,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\DVLD - Business Layer\DVLD - Business Layer.csproj">
-      <Project>{8c25fbd3-28d8-46fe-ac55-8f66bba96684}</Project>
-      <Name>DVLD - Business Layer</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\user_female.png" />
   </ItemGroup>
   <ItemGroup>
@@ -881,6 +875,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\info.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DVLD - Business Layer\DVLD - Business Layer.csproj">
+      <Project>{8c25fbd3-28d8-46fe-ac55-8f66bba96684}</Project>
+      <Name>DVLD - Business Layer</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
