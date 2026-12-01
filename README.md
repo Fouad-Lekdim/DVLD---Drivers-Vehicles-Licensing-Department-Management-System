@@ -1,4 +1,4 @@
-# DVLD - Drivers & Vehicles Licensing Department Management System
+# 🚗 DVLD - Drivers & Vehicles Licensing Department Management System
 
 A Windows desktop application that manages the full lifecycle of driving licenses: people and users, license applications, driving tests, license issuing (local and international), and license detention and release.
 
@@ -8,41 +8,42 @@ Built with **C# (.NET Framework 4.7.2)**, **Windows Forms** and **SQL Server**, 
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
-- [Features](#features)
-- [Architecture](#architecture)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [How To Run](#how-to-run)
-- [Database](#database)
-- [Screenshots](#screenshots)
-- [Design Decisions](#design-decisions)
-- [Security](#security)
-- [Future Improvements](#future-improvements)
-- [Author](#author)
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [How To Run](#-how-to-run)
+- [Database](#-database)
+- [Screenshots](#-screenshots)
+- [Design Decisions](#-design-decisions)
+- [Security](#-security)
+- [Future Improvements](#-future-improvements)
+- [Demo](#-demo)
+- [Author](#-author)
 
 ---
 
-## Features
+## ✨ Features
 
-**People and users**
+**👥 People and users**
 - Add, edit, search and list people (validated names, email, national number, age, country, photo)
 - Manage system users and their active status
 - Login with hashed passwords and an optional "Remember me"
 
-**Local driving license applications**
+**📝 Local driving license applications**
 - Create applications by license class, with the minimum-age rule enforced
 - Prevent duplicate active applications for the same person and class
 - Show application details, cancel or delete an application
 
-**Driving tests**
+**🧪 Driving tests**
 - Vision, written and street tests, taken in order
 - Schedule test appointments; locked appointments cannot be edited
 - Retake flow: a failed test creates a retake application and a new appointment
 - Record results and track passed tests (x/3)
 
-**License services** (each one goes through an application, with its own fee)
+**📄 License services** (each one goes through an application, with its own fee)
 - **New local license**: issued once all three tests are passed
 - **Renew license**: issue a new license when the current one expires
 - **Replace lost or damaged license**: issue a replacement and deactivate the old one
@@ -50,13 +51,27 @@ Built with **C# (.NET Framework 4.7.2)**, **Windows Forms** and **SQL Server**, 
 - **Detain and release** a license (see below)
 - License history per driver (local and international tabs)
 
-**Detention and release**
+**🚘 License classes** (7 classes, each with its own minimum age, validity and fee)
+
+| Class | Category | Minimum age | Validity (years) | Fee |
+|---|---|---|---|---|
+| 1 | Small motorcycle | 18 | 5 | 15 |
+| 2 | Heavy motorcycle | 21 | 5 | 30 |
+| 3 | Ordinary driving license (car) | 18 | 10 | 20 |
+| 4 | Commercial (taxi / limousine) | 21 | 10 | 200 |
+| 5 | Agricultural (tractors, farming and construction machinery) | 21 | 10 | 50 |
+| 6 | Small and medium bus | 40 | 10 | 250 |
+| 7 | Truck and heavy vehicle | 21 | 10 | 300 |
+
+The classes, ages, validity periods and fees are stored in the database (`LicenseClasses` table), so they can be changed without touching the code.
+
+**🚨 Detention and release**
 - Detain a license with a fine fee
 - Release a detained license through a release application
 
 ---
 
-## Architecture
+## 🧱 Architecture
 
 The solution follows a classic 3-tier layout. Each layer only knows the one below it.
 
@@ -78,7 +93,7 @@ The UI never talks to the database directly. It calls the business layer, and th
 
 ---
 
-## Tech Stack
+## 🧰 Tech Stack
 
 | Area | Technology |
 |---|---|
@@ -92,7 +107,7 @@ The UI never talks to the database directly. It calls the business layer, and th
 
 ---
 
-## Project Structure
+## 📂 Project Structure
 
 ```
 .
@@ -109,7 +124,7 @@ Inside the UI layer, the forms are grouped by feature: `People`, `Users`, `Appli
 
 ---
 
-## How To Run
+## 🚀 How To Run
 
 ### Prerequisites
 
@@ -148,7 +163,7 @@ All data in the sample database is fictional and is there for testing only.
 
 ---
 
-## Database
+## 💾 Database
 
 The database script and the ER diagram are in the `Database` folder.
 
@@ -158,7 +173,7 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 
 ---
 
-## Screenshots
+## 📸 Screenshots
 
 | | |
 |---|---|
@@ -173,7 +188,7 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 
 ---
 
-## Design Decisions
+## 💡 Design Decisions
 
 - **Rules live in the business layer.** Forms ask it questions (`CheckEligibility`, `GetScheduleState`, `CheckCanApply`) and only translate the answers into messages, so the rules are written once.
 - **Business states as enums.** The business layer returns facts (for example "retake", "already has an active license"); the UI decides the wording.
@@ -184,7 +199,7 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 
 ---
 
-## Security
+## 🔒 Security
 
 - Passwords are hashed with **SHA-256** and are never stored or compared in plain text. A **BCrypt** version (salted hashing) is already written in the code and is the planned upgrade.
 - "Remember me" stores the login locally with **AES** encryption.
@@ -195,8 +210,9 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
+- **Web version**: build a web UI (for example ASP.NET Core) that reuses the existing business and data access layers, so only the UI layer is replaced. This is the benefit of the 3-tier design.
 - License expiry reminders and notifications
 - Wrap every multi-table operation in a database transaction
 - Unit and integration tests for the business layer, on a separate test database
@@ -211,13 +227,14 @@ Main tables: `People`, `Users`, `Drivers`, `Countries`, `Applications`, `Applica
 
 ---
 
-## Demo
+## 🎬 Demo
 
-[Part 1 - People Management | Watch on LinkedIn](https://lnkd.in/p/enU9xxdK)
+- [Part 1 - People Management | Watch on LinkedIn](https://lnkd.in/p/enU9xxdK)
+- [Part 2 - User Management | Watch on LinkedIn](https://lnkd.in/p/eic5Kc74)
 
 ---
 
-## Author
+## 👤 Author
 
 **Fouad LEKDIM** - Software Engineer (C# / .NET)
 
