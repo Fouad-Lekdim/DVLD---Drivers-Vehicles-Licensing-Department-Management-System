@@ -165,7 +165,7 @@ All data in the sample database is fictional and is there for testing only.
 
 ## 💾 Database
 
-The database script and the ER diagram are in the `Database` folder.
+The database script and the ER diagram are in the [Database](Database) folder.
 
 ![ER diagram](Database/DVLD_DatabaseDiagram_ScreenShot.png)
 
